@@ -1,0 +1,9 @@
+{
+  "name": "agent-guardrails",
+  "version": "1.0.0",
+  "description": "PreToolUse and PostToolUse hooks that keep coding agents away from secrets and risky commands",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
