@@ -145,6 +145,24 @@ const BASH_RULES = [
 
 </details>
 
+## Run it
+
+Node.js 20+, no dependencies.
+
+```bash
+npm test
+echo '{"tool_name":"Bash","tool_input":{"command":"git push --force"}}' | node hooks/guard.mjs
+```
+
+Copy `hooks/` into a project and use [`.claude/settings.json`](.claude/settings.json) to wire both hooks into Claude Code.
+
+| Path | What it is |
+|---|---|
+| [`hooks/guard.mjs`](hooks/guard.mjs) | PreToolUse hook: deny, ask or allow each tool call |
+| [`hooks/redact.mjs`](hooks/redact.mjs) | PostToolUse hook: masks secrets in tool output |
+| [`hooks/rules.mjs`](hooks/rules.mjs) | The rule set as data |
+| [`test/guard.test.mjs`](test/guard.test.mjs) | Tests for every rule, plus the hook protocol end to end |
+
 ---
 
 <div align="center">
